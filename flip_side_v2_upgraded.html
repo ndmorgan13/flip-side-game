@@ -1,0 +1,293 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/index.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{background:#07091a;color:#fff;font-family:system-ui,-apple-system,sans-serif;padding:20px 16px;display:flex;flex-direction:column;align-items:center;border-radius:12px;min-height:540px}
+.logo{font-family:'Oswald',Impact,'Arial Black',sans-serif;font-size:clamp(1.9rem,6vw,3.2rem);font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#f0b429;text-align:center;line-height:1;margin-top:8px;margin-bottom:4px}
+.tag{font-size:.67rem;letter-spacing:.28em;color:#00d4ff;text-align:center;margin-bottom:18px;text-transform:uppercase}
+.card{background:#111827;border:1px solid rgba(240,180,41,.22);border-radius:14px;padding:clamp(16px,4vw,30px);width:100%;max-width:660px}
+.scrow{display:flex;gap:10px;width:100%;max-width:660px;margin-bottom:13px}
+.sc{flex:1;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;text-align:center}
+.sc.on{border-color:rgba(240,180,41,.5);background:rgba(240,180,41,.07)}
+.scn{font-size:.67rem;letter-spacing:.14em;color:#6b7280;text-transform:uppercase;margin-bottom:3px}
+.scv{font-family:'Oswald',sans-serif;font-size:1.75rem;font-weight:700;color:#f0b429}
+.rl{font-family:'Oswald',sans-serif;font-size:.67rem;letter-spacing:.22em;color:#f0b429;text-transform:uppercase;margin-bottom:8px}
+.badge{display:inline-block;background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.35);color:#f0b429;font-family:'Oswald',sans-serif;font-size:.76rem;letter-spacing:.16em;padding:3px 12px;border-radius:20px;margin-bottom:13px}
+.q{font-family:'Oswald',sans-serif;font-size:clamp(1.05rem,3vw,1.55rem);font-weight:600;line-height:1.3;margin-bottom:20px}
+.opts{display:grid;gap:8px;margin-bottom:13px}
+.ob{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.1);border-radius:10px;padding:13px 15px;color:#d1d5db;font-size:clamp(.87rem,2.5vw,.97rem);font-weight:500;cursor:pointer;text-align:left;transition:all .15s;display:flex;align-items:center;gap:10px;width:100%}
+.ob:hover:not([disabled]){background:rgba(240,180,41,.1);border-color:rgba(240,180,41,.45);color:#fff;transform:translateX(4px)}
+.ob.ok{background:rgba(34,197,94,.14);border-color:#22c55e;color:#4ade80}
+.ob.no{background:rgba(239,68,68,.11);border-color:rgba(239,68,68,.45);color:#f87171}
+.ob[disabled]{cursor:default}
+.ol{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:.74rem;font-weight:700;flex-shrink:0}
+.ok .ol{background:#22c55e;color:#fff}
+.no .ol{background:#ef4444;color:#fff}
+.rev{background:rgba(240,180,41,.08);border:1px solid rgba(240,180,41,.28);border-radius:8px;padding:11px 13px;font-size:.84rem;color:#f0b429;margin-bottom:7px;font-style:italic}
+.flp{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:8px;padding:9px 13px;font-size:.79rem;color:#7dd3fc;margin-bottom:13px}
+.btn{background:linear-gradient(135deg,#f0b429,#d49410);color:#07091a;border:none;border-radius:10px;padding:13px 22px;font-family:'Oswald',sans-serif;font-size:.94rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;width:100%;transition:all .16s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(240,180,41,.35)}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
+.d{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14)}
+.d.dn{background:#f0b429}
+.d.cr{background:#00d4ff;box-shadow:0 0 7px rgba(0,212,255,.5)}
+.inp{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:12px 13px;color:#fff;font-size:1rem;width:100%;outline:none;margin-bottom:4px;font-family:system-ui,sans-serif}
+.inp:focus{border-color:#f0b429}
+.divl{height:1px;background:rgba(255,255,255,.07);margin:15px 0}
+.lbl{font-size:.67rem;color:#6b7280;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.tbar-w{height:6px;background:rgba(255,255,255,.06);border-radius:6px;margin-bottom:15px;overflow:hidden}
+.tbar{height:100%;border-radius:6px;transition:width 1s linear,background .3s}
+.s2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.sb{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.1);border-radius:10px;padding:18px 10px;color:#d1d5db;font-size:clamp(.9rem,2.5vw,.97rem);font-weight:600;cursor:pointer;text-align:center;transition:all .13s;width:100%}
+.sb:hover{background:rgba(240,180,41,.12);border-color:rgba(240,180,41,.5);transform:scale(1.03)}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.bb{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.12);border-radius:9px;padding:13px 10px 13px 34px;color:#d1d5db;font-size:.84rem;font-weight:500;cursor:pointer;transition:all .18s;position:relative;text-align:left;width:100%}
+.bb:hover:not([disabled]){background:rgba(240,180,41,.1);border-color:rgba(240,180,41,.4)}
+.bb.bh{background:#15803d !important;border-color:#15803d !important;color:#fff !important;font-weight:600}
+.bb.bm{background:#b91c1c !important;border-color:#b91c1c !important;color:#fff !important;font-weight:600}
+.bb[disabled]{cursor:default}
+.bn{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.15);color:#d1d5db;font-family:'Oswald',sans-serif;font-size:.64rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.bb.bh .bn{background:rgba(255,255,255,.3);color:#fff}
+.bb.bm .bn{background:rgba(255,255,255,.2);color:#fff}
+.hint{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.18);border-radius:9px;padding:12px 13px;font-size:.76rem;color:#7dd3fc;margin-bottom:18px;line-height:1.75}
+.prize{font-family:'Oswald',sans-serif;font-size:2.8rem;font-weight:700;color:#22c55e;text-align:center;margin:10px 0}
+h2{font-family:'Oswald',sans-serif;font-size:clamp(1.3rem,4vw,1.85rem);font-weight:700;color:#fff;margin-bottom:8px}
+p{color:#6b7280;line-height:1.6;margin-bottom:11px;font-size:.93rem}
+.ct{text-align:center}
+.board{margin-top:14px}
+.board-head{font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.board-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;margin-bottom:5px;font-size:.84rem}
+.board-row.found{background:#14532d;border:1px solid #16a34a;color:#4ade80}
+.board-row.missed{background:#3b1f06;border:1px solid #92400e;color:#fbbf24}
+.board-row.wrong{background:#450a0a;border:1px solid #7f1d1d;color:#fca5a5}
+.board-row.neutral{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:#4b5563}
+.board-rank{font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:700;min-width:28px}
+.board-name{flex:1}
+.board-status{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+@media(max-width:440px){.bg,.s2{grid-template-columns:1fr}}
+</style>
+<h2 class="sr-only">Flip Side game show practice v2 — four round interactive quiz with rotating question banks</h2>
+<div id="app"></div>
+<script>
+const R1T1B=[
+  {g:"PARENTS",q:"What's the most annoying phrase their child says?",o:['"I\'m bored!"','"That\'s not fair!"','"Can I have my phone back?"'],a:0,r:"83% of parents said this pushes them completely over the edge!",f:"Ask TEENS the same thing? They say PARENTS are the ones who repeat themselves — that's the Flip Side!"},
+  {g:"NIGHT OWLS",q:"What's their #1 excuse for staying up too late?",o:['"I do my best work at night"','"I just can\'t fall asleep"','"One more episode won\'t hurt"'],a:2,r:"Streaming services built their empire on this very excuse!",f:"Ask EARLY RISERS? They say 'I can't fall asleep' — they're not choosing to be up!"},
+  {g:"FOODIES",q:"What's the FIRST thing they do when food arrives?",o:["Snap a photo for social media","Take a long sniff before eating","Start eating immediately"],a:0,r:"Content before consumption — the unofficial foodie code!",f:"Ask ATHLETES? They check the macros before they even pick up a fork!"},
+  {g:"COFFEE LOVERS",q:"What's their #1 reason they can't function without it?",o:["Pure caffeine dependency","The comforting morning ritual","The taste — nothing else compares"],a:0,r:"The brain literally won't start without caffeine — science confirmed!",f:"Ask TEA LOVERS? They say it's all about the ritual — caffeine is secondary!"},
+  {g:"PROCRASTINATORS",q:"What's their #1 excuse for not starting a task?",o:['"I work better under pressure"','"I\'m still in the planning phase"','"I\'ll start right after this episode"'],a:0,r:"The 'pressure' excuse has been saving deadlines since the beginning of time!",f:"Ask OVERACHIEVERS? They're already on draft 3 before you've even opened the file!"},
+  {g:"SOCIAL MEDIA ADDICTS",q:"What's the very first thing they check every morning?",o:["Instagram or TikTok notifications","Text messages and DMs","News headlines"],a:0,r:"The algorithm literally knows what time you wake up — because you check it first!",f:"Ask PEOPLE OVER 60? They still say the morning newspaper — loyal to the end!"}
+];
+const R1T2B=[
+  {g:"EARLY RISERS",q:"What's their biggest morning flex?",o:["Being productive before 7am","Making a full hot breakfast","Completing a workout at dawn"],a:0,r:"5 AM productivity wins are the early bird's love language!",f:"Ask NIGHT OWLS? They say sleeping IN is the real flex — why rush the morning?"},
+  {g:"SINGLES",q:"What's their absolute #1 dating dealbreaker?",o:["Poor personal hygiene","No ambition or drive","Can't hold a real conversation"],a:1,r:"You can teach someone to shower — you cannot teach them drive!",f:"Ask MARRIED COUPLES? They wish 'no ambition' was still their biggest problem!"},
+  {g:"WORKAHOLICS",q:"What do they feel most guilty about?",o:["Missing important family moments","Never actually using vacation days","Having absolutely zero hobbies"],a:0,r:"The hustle always has a hidden price tag — and family ends up paying it!",f:"Ask STAY-AT-HOME PARENTS? They feel guilty about wanting MORE career time!"},
+  {g:"HOMEBODIES",q:"What's their idea of a perfect Saturday?",o:["Netflix all day in pajamas","Hosting a chill hangout at home","Deep cleaning and reorganizing"],a:0,r:"Pajamas, couch, no plans — the holy trinity of the homebody!",f:"Ask EXTROVERTS? They've already planned three brunches and a party for the same day!"},
+  {g:"MOMS",q:"What do they need most but never seem to get?",o:["Uninterrupted sleep","A full hour of alone time","Someone to cook for THEM for once"],a:0,r:"Sleep deprivation is the universal language of motherhood!",f:"Ask DADS? They say a full weekend to watch sports without any interruption!"},
+  {g:"FITNESS JUNKIES",q:"What topic do they bring up most in conversation?",o:["Their current workout routine","What they're eating or not eating","Their new personal records"],a:0,r:"If you haven't heard about their 5 AM workout — did it even happen?",f:"Ask COUCH POTATOES? They talk about the workout they'll start next Monday!"}
+];
+const R2T2B=[
+  {g:"MARRIED COUPLES",q:"What is the #1 thing they argue about?",o:["Money and finances","Who does the household chores","The in-laws"],a:0,r:"Love is grand, but it's always the budget that starts the real drama!",f:"Ask NEWLY DATING COUPLES? They argue about who takes too long to text back!"},
+  {g:"INTROVERTS",q:"What's their go-to excuse to cancel plans?",o:['"I\'m not feeling well tonight"','"I already have a prior commitment"','"I totally forgot to respond"'],a:0,r:"Zero questions. Zero guilt. The perfect alibi every single time!",f:"Ask EXTROVERTS? They don't cancel — they add three more plans to the calendar!"},
+  {g:"COWORKERS",q:"What do they gossip about most at work?",o:["Who's getting promoted or fired","Office drama and relationships","The boss's mood and behavior"],a:0,r:"Career moves are the #1 water cooler topic in every single office!",f:"Ask REMOTE WORKERS? Same drama, different Slack channel!"},
+  {g:"NEW PARENTS",q:"What do they miss most from their pre-baby life?",o:["Sleeping through the night","Spontaneous plans and freedom","Finishing a hot meal while it's still hot"],a:0,r:"Sleep is the ultimate luxury you never appreciated until it was gone!",f:"Ask GRANDPARENTS? They miss the NOISE of babies — silence is now the luxury!"}
+];
+const R2T1B=[
+  {g:"ROMANTICS",q:"What's the most romantic gesture a person can make?",o:["Plan a surprise trip together","Write a handwritten love letter","Recreate your very first date"],a:1,r:"In a world of DMs and voice notes, a handwritten letter still wins every heart!",f:"Ask REALISTS? They say being on time and communicating clearly IS romantic!"},
+  {g:"ENTREPRENEURS",q:"What thought keeps them up at 3 in the morning?",o:["Cash flow and paying the bills","The competition getting ahead","Total imposter syndrome"],a:0,r:"The money math never stops running in the background — even in their dreams!",f:"Ask 9-TO-5 EMPLOYEES? Their 3 AM thought is 'I have to be at work in 4 hours.'"},
+  {g:"TEACHERS",q:"What's their #1 classroom pet peeve?",o:["Students on phones during class","Students with no homework done","Constant interruptions and side talk"],a:0,r:"The phone has become the #1 villain in every classroom across America!",f:"Ask STUDENTS? They think the phone policy is completely unreasonable!"},
+  {g:"GEN Z",q:"What do they think is their most likely path to getting rich?",o:["Social media and content creation","Starting their own business","Investing in crypto or stocks"],a:0,r:"Every generation gets their gold rush — this one lives in the algorithm!",f:"Ask BOOMERS? They say work hard, save money, buy real estate — old school all the way!"}
+];
+const SPDB=[
+  {g:"TEENAGERS",q:"Texting or calling?",o:["Texting","Calling"],a:0},
+  {g:"MOMS",q:"Wine night or spa day?",o:["Wine night","Spa day"],a:0},
+  {g:"ATHLETES",q:"Rest day or active recovery?",o:["Rest day","Active recovery"],a:0},
+  {g:"FOODIES",q:"Salty or sweet?",o:["Salty","Sweet"],a:1},
+  {g:"INTROVERTS",q:"Text first or wait to be texted?",o:["Text first","Wait for them"],a:1},
+  {g:"MILLENNIALS",q:"Buy a house or invest in stocks?",o:["Buy a house","Invest in stocks"],a:0},
+  {g:"TEACHERS",q:"Summer break or snow day?",o:["Summer break","Snow day"],a:0},
+  {g:"COUPLES",q:"Netflix at home or dinner out?",o:["Netflix at home","Dinner out"],a:0},
+  {g:"OFFICE WORKERS",q:"Work from home or in-office?",o:["Work from home","In-office"],a:0},
+  {g:"DOG OWNERS",q:"Dog park or backyard?",o:["Dog park","Backyard"],a:0},
+  {g:"FITNESS FANS",q:"Morning workout or evening?",o:["Morning","Evening"],a:0},
+  {g:"BRIDES-TO-BE",q:"Big wedding or elope?",o:["Big wedding","Elope"],a:0},
+  {g:"COFFEE LOVERS",q:"Hot coffee or iced?",o:["Hot coffee","Iced coffee"],a:1},
+  {g:"BOOK LOVERS",q:"Physical book or e-reader?",o:["Physical book","E-reader"],a:0},
+  {g:"SHOPPERS",q:"Online shopping or in-store?",o:["Online","In-store"],a:0},
+  {g:"PARENTS",q:"Family vacation or staycation?",o:["Family vacation","Staycation"],a:0},
+  {g:"MUSIC FANS",q:"Headphones or speakers?",o:["Headphones","Speakers"],a:0},
+  {g:"TRAVELERS",q:"Beach or mountains?",o:["Beach","Mountains"],a:0},
+  {g:"PET OWNERS",q:"Cats or dogs?",o:["Cats","Dogs"],a:1},
+  {g:"SINGLES",q:"Dating apps or meet in person?",o:["Dating apps","Meet in person"],a:1},
+  {g:"GAMERS",q:"Solo play or multiplayer?",o:["Solo play","Multiplayer"],a:1},
+  {g:"STUDENTS",q:"Study group or solo study?",o:["Study group","Solo"],a:1},
+  {g:"FOODIES",q:"Brunch or traditional breakfast?",o:["Brunch","Breakfast"],a:0},
+  {g:"NIGHT OWLS",q:"Late movie or late night snack?",o:["Late movie","Late night snack"],a:1}
+];
+const BONB=[
+  {g:"WOMEN",q:"Name something you do to treat yourself after a really hard week.",
+   o:["Get your nails done","Order your favorite takeout","Soak in a long hot bath","Buy yourself something nice","Binge your favorite TV show","Hit the gym hard","Deep clean and reorganize","Cook a fancy meal at home","Call a girlfriend to vent","Sleep in / take a nap"],
+   t:[0,1,2,3,4]},
+  {g:"MEN",q:"Name something men do to unwind after a really stressful week.",
+   o:["Watch sports all weekend","Play video games for hours","Go out for drinks with the guys","Sleep in as late as possible","Hit the gym hard","Order a massive meal","Take a long hot shower","Do absolutely nothing at all","Scroll social media in silence","Go for a long drive alone"],
+   t:[0,1,2,3,4]},
+  {g:"COUPLES",q:"Name something couples do on a perfect date night at home.",
+   o:["Order takeout together","Watch a movie or binge a show","Cook a meal together","Have a deep conversation","Open a bottle of wine","Play a board game or cards","Order a fancy dessert","Dress up for each other","Put all phones away completely","Light candles and set the mood"],
+   t:[0,1,2,3,4]}
+];
+
+const S={ph:'intro',t1:'',t2:'',qi:0,sc:{t1:0,t2:0},sel:null,res:false,
+  tm:30,iv:null,r3on:false,r3i:0,r3p:100,r3d:false,r3e:0,
+  bp:[],bh:[],bm:0,bd:false,bw:false,
+  PQ:null,spd:null,bon:null};
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function initGame(){
+  S.PQ={r1_t1:shuffle(R1T1B).slice(0,3),r1_t2:shuffle(R1T2B).slice(0,3),r2_t2:shuffle(R2T2B).slice(0,2),r2_t1:shuffle(R2T1B).slice(0,2)};
+  S.spd=shuffle(SPDB).slice(0,12);
+  S.bon=shuffle(BONB)[0];
+}
+
+const n1=()=>S.t1||'Team 1';
+const n2=()=>S.t2||'Team 2';
+const tn=(t)=>t===1?n1():n2();
+const team=()=>{
+  if(S.ph==='r1_t1'||S.ph==='r2_t1')return 1;
+  if(S.ph==='r1_t2'||S.ph==='r2_t2')return 2;
+  if(S.ph==='r3a')return S.sc.t1>=S.sc.t2?1:2;
+  if(S.ph==='r3b')return S.sc.t1>=S.sc.t2?2:1;
+  return 1;
+};
+const addSc=(t,p)=>{if(t===1)S.sc.t1+=p;else S.sc.t2+=p;};
+const advance=(from)=>{
+  const f=from||S.ph;
+  const m={r1_t1:'r1_t2',r1_t2:'r2_t2',r2_t2:'r2_t1',r2_t1:'r3a',r3a:'r3b',r3b:'bonus'};
+  S.qi=0;S.sel=null;S.res=false;
+  if(f==='r3a'){if(S.iv){clearInterval(S.iv);S.iv=null;}S.r3on=false;S.r3i=0;S.r3p=100;S.r3d=false;S.r3e=0;}
+  S.ph=m[f]||'end';render();
+};
+const sH=(a)=>`<div class="scrow"><div class="sc ${a===1?'on':''}"><div class="scn">${n1()}</div><div class="scv">${S.sc.t1.toLocaleString()}</div></div><div class="sc ${a===2?'on':''}"><div class="scn">${n2()}</div><div class="scv">${S.sc.t2.toLocaleString()}</div></div></div>`;
+const dH=(tot,cur)=>`<div class="dots">${Array.from({length:tot}).map((_,i)=>`<div class="d ${i<cur?'dn':i===cur?'cr':''}"></div>`).join('')}</div>`;
+
+function bonusBoardHTML(){
+  const bon=S.bon;
+  const wrongPicks=S.bp.filter(i=>!bon.t.includes(i));
+  let rows='';
+  // Top 5 section
+  rows+=`<div class="board-head" style="color:#f0b429">&#x2B50; TOP 5 ANSWERS</div>`;
+  bon.t.forEach((idx,rank)=>{
+    const found=S.bh.includes(idx);
+    rows+=`<div class="board-row ${found?'found':'missed'}">
+      <span class="board-rank">#${rank+1}</span>
+      <span class="board-name">${bon.o[idx]}</span>
+      <span class="board-status">${found?'&#x2713; GOT IT':'&#x2715; MISSED'}</span>
+    </div>`;
+  });
+  // Wrong guesses section
+  if(wrongPicks.length>0){
+    rows+=`<div class="board-head" style="color:#f87171;margin-top:12px">&#x274C; YOUR WRONG GUESSES</div>`;
+    wrongPicks.forEach(idx=>{
+      rows+=`<div class="board-row wrong"><span class="board-rank">&#x2715;</span><span class="board-name">${bon.o[idx]}</span><span class="board-status">NOT TOP 5</span></div>`;
+    });
+  }
+  // Remaining section
+  const untouched=bon.o.map((_,i)=>i).filter(i=>!bon.t.includes(i)&&!S.bp.includes(i));
+  if(untouched.length>0){
+    rows+=`<div class="board-head" style="color:#4b5563;margin-top:12px">REMAINING OPTIONS</div>`;
+    untouched.forEach(idx=>{
+      rows+=`<div class="board-row neutral"><span class="board-rank">&#x2022;</span><span class="board-name">${bon.o[idx]}</span><span class="board-status">NOT IN TOP 5</span></div>`;
+    });
+  }
+  return`<div class="board">${rows}</div>`;
+}
+
+function rIntro(){return`<div class="card" style="max-width:470px"><h2>Enter the Arena</h2><p>Two teams. Four rounds. One $10,000 bonus question. Enter your names — every game gets a fresh set of questions!</p><div class="divl"></div><div class="lbl">Team 1 Name</div><input class="inp" data-b="t1" placeholder="e.g. Tia &amp; Berni" value="${S.t1}" maxlength="22"><div style="margin-bottom:12px"></div><div class="lbl">Team 2 Name</div><input class="inp" data-b="t2" placeholder="e.g. Cotton &amp; Lewis" value="${S.t2}" maxlength="22"><div style="margin-bottom:18px"></div><div class="hint"><strong style="color:#00d4ff">HOW IT WORKS</strong><br><strong style="color:#f0b429">Round 1</strong> — 3 survey questions each &middot; 250 pts per correct<br><strong style="color:#f0b429">Round 2</strong> — 2 harder questions each &middot; 500 pts per correct<br><strong style="color:#f0b429">Round 3</strong> — 30-sec THIS or THAT speed round &middot; escalating pts<br><strong style="color:#f0b429">Bonus</strong> — Pick top 5 of 10 &middot; 3 strikes = out &middot; Win $10,000!<br><strong style="color:#22c55e">&#x2728; New questions every game!</strong></div><button class="btn" data-a="start">LET'S PLAY</button></div>`;}
+
+function rQ(){
+  const qs=S.PQ[S.ph],q=qs[S.qi],t=team();
+  const pts=S.ph.startsWith('r1')?250:500;
+  const ok=S.sel!==null&&S.sel===q.a;
+  const rl=S.ph.startsWith('r1')?'ROUND 1':'ROUND 2';
+  const nl={r1_t1:n2()+"'s Turn",r1_t2:'Round 2',r2_t2:n1()+"'s Turn",r2_t1:'Speed Round'}[S.ph];
+  return sH(t)+`<div class="card"><div class="rl">${rl} &middot; ${tn(t)}'s turn &middot; +${pts} pts</div>${dH(qs.length,S.qi)}<div class="badge">WE ASKED ${q.g}&hellip;</div><div class="q">${q.q}</div><div class="opts">${q.o.map((o,i)=>{let c='ob';if(S.res){if(i===q.a)c+=' ok';else if(i===S.sel)c+=' no';}return`<button class="${c}" data-a="ans" data-i="${i}" ${S.res?'disabled':''}><span class="ol">${'ABC'[i]}</span>${o}</button>`;}).join('')}</div>${S.res?`<div class="rev">${ok?'&#x2705; CORRECT! ':'&#x274C; Not quite &mdash; '}${q.r}</div><div class="flp">&#x1F504; <strong>Flip Side:</strong> ${q.f}</div><button class="btn" data-a="next">${S.qi+1<qs.length?'Next Question &rarr;':nl+' &rarr;'}</button>`:''}</div>`;}
+
+function rSpd(){
+  const t=team(),tname=tn(t),tc=S.tm<=5?'#ef4444':S.tm<=10?'#f97316':'#f0b429';
+  if(!S.r3on)return sH(t)+`<div class="card ct"><div class="rl">ROUND 3 &mdash; SPEED ROUND</div><h2>${tname}</h2><p style="margin:10px 0 16px">You have <strong style="color:#f0b429">30 seconds</strong> to answer as many THIS-OR-THAT questions as possible. Points <strong style="color:#00d4ff">escalate</strong> &mdash; 1st correct = 100 pts, 2nd = 200, 3rd = 300&hellip;</p><div class="hint" style="text-align:left">Players alternate answering. Stay synced with your partner!</div><button class="btn" data-a="go">START TIMER &#x26A1;</button></div>`;
+  if(S.r3d){const nt=S.ph==='r3a'?tn(S.sc.t1>=S.sc.t2?2:1):null;return sH()+`<div class="card ct"><div class="rl">SPEED ROUND COMPLETE</div><div style="font-size:2.8rem;margin:8px 0">&#x26A1;</div><h2>${tname}</h2><div style="font-family:Oswald,sans-serif;font-size:1.3rem;color:#22c55e;margin:8px 0">+${S.r3e.toLocaleString()} pts!</div><div class="divl"></div><button class="btn" data-a="r3nx">${S.ph==='r3a'?nt+"'s Turn &rarr;":'Bonus Round &rarr;'}</button></div>`;}
+  const q=S.spd[S.r3i];
+  return sH(t)+`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="rl" style="margin:0">SPEED ROUND &middot; ${tname}</div><div style="font-family:Oswald,sans-serif;font-size:2rem;font-weight:700;color:${tc};transition:color .3s">${S.tm}s</div></div><div class="tbar-w"><div class="tbar" style="width:${Math.round((S.tm/30)*100)}%;background:${tc}"></div></div><div style="font-family:Oswald,sans-serif;font-size:.73rem;color:#00d4ff;letter-spacing:.1em;margin-bottom:11px">NEXT CORRECT = +${S.r3p} PTS</div><div class="badge">WE ASKED ${q.g}&hellip;</div><div class="q">${q.q}</div><div class="s2">${q.o.map((o,i)=>`<button class="sb" data-a="spd" data-i="${i}">${o}</button>`).join('')}</div></div>`;}
+
+function rBonus(){
+  const bon=S.bon,wt=S.sc.t1>=S.sc.t2?1:2,wn=tn(wt);
+  if(S.bd){
+    const hdr=S.bw
+      ?`<div style="font-size:3.5rem;margin:10px 0">&#x1F3C6;</div><h2>THAT'S $10,000!</h2><div style="font-family:Oswald,sans-serif;font-size:2.8rem;font-weight:700;color:#22c55e;text-align:center;margin:10px 0">$10,000!</div><p style="color:#4ade80;margin-top:6px">${wn} found all 5 answers!</p>`
+      :`<div style="font-size:2.5rem;margin:10px 0">&#x1F620;</div><h2>3 Strikes!</h2><p>${wn} found ${S.bh.length} of 5 before 3 strikes. So close!</p>`;
+    return sH()+`<div class="card ct">${hdr}<div style="background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.18);border-radius:8px;padding:10px 12px;margin:12px 0;font-family:Oswald,sans-serif;font-size:.7rem;color:#7dd3fc;letter-spacing:.14em">FULL ANSWER BOARD BELOW</div>${bonusBoardHTML()}<button class="btn" style="margin-top:16px" data-a="end">See Final Results &rarr;</button></div>`;}
+  const stk=[0,1,2].map(i=>`<span style="font-size:1.25rem">${i<S.bm?'&#x274C;':'&#x2B1C;'}</span>`).join('');
+  const btns=bon.o.map((o,i)=>{
+    const h=S.bh.includes(i),m=S.bp.includes(i)&&!bon.t.includes(i);
+    let c='bb';if(h)c+=' bh';if(m)c+=' bm';
+    const icon=h?'&#x2713; ':m?'&#x2715; ':'';
+    return`<button class="${c}" data-a="bon" data-i="${i}" ${S.bp.includes(i)||S.bd?'disabled':''}><span class="bn">${i+1}</span>${icon}${o}</button>`;
+  }).join('');
+  return sH()+`<div class="card"><div class="rl">BONUS ROUND &middot; ${wn} IS PLAYING</div><div class="badge">WE ASKED ${bon.g}&hellip;</div><div class="q">${bon.q}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="font-family:Oswald,sans-serif;font-size:.86rem;color:#22c55e">&#x2705; Found: ${S.bh.length} / 5</div><div style="display:flex;gap:7px">${stk}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${S.bh.map(i=>`<span style="background:#15803d;color:#fff;font-size:.72rem;padding:2px 8px;border-radius:12px;font-weight:600">${bon.o[i]}</span>`).join('')}${S.bp.filter(i=>!bon.t.includes(i)).map(i=>`<span style="background:#b91c1c;color:#fff;font-size:.72rem;padding:2px 8px;border-radius:12px;font-weight:600">&#x2715; ${bon.o[i]}</span>`).join('')}</div><div class="bg">${btns}</div><div style="background:rgba(240,180,41,.07);border:1px solid rgba(240,180,41,.18);border-radius:8px;padding:8px 11px;font-size:.73rem;color:#6b7280">&#x26A0;&#xFE0F; 3 strikes = game over &middot; All 5 = <strong style="color:#f0b429">$10,000!</strong></div></div>`;}
+
+function rEnd(){
+  const w=S.sc.t1>S.sc.t2?n1():S.sc.t2>S.sc.t1?n2():null;
+  const cs=[{n:n1(),v:S.sc.t1,k:'t1'},{n:n2(),v:S.sc.t2,k:'t2'}].map(({n,v,k})=>{const ld=(k==='t1'?S.sc.t1:S.sc.t2)>=(k==='t1'?S.sc.t2:S.sc.t1);return`<div style="background:${ld?'rgba(240,180,41,.1)':'rgba(255,255,255,.03)'};border:1px solid ${ld?'rgba(240,180,41,.38)':'rgba(255,255,255,.08)'};border-radius:12px;padding:16px 10px;text-align:center"><div style="font-family:Oswald,sans-serif;font-size:.66rem;color:#6b7280;letter-spacing:.12em;margin-bottom:4px">${n}</div><div style="font-family:Oswald,sans-serif;font-size:2.2rem;font-weight:700;color:#f0b429">${v.toLocaleString()}</div></div>`;}).join('');
+  return`<div class="card ct" style="max-width:480px"><div class="rl">FINAL RESULTS</div><h2 style="margin-bottom:16px">Game Complete!</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">${cs}</div>${w?`<div style="font-family:Oswald,sans-serif;font-size:.7rem;color:#6b7280;letter-spacing:.14em;margin-bottom:5px">TODAY'S WINNER</div><div style="font-family:Oswald,sans-serif;font-size:1.75rem;color:#f0b429;margin-bottom:15px">&#x1F3C6; ${w}</div>`:`<div style="font-family:Oswald,sans-serif;font-size:1.5rem;color:#00d4ff;margin-bottom:15px">&#x1F91D; IT'S A TIE!</div>`}<div class="hint" style="text-align:left;margin-bottom:14px"><strong style="color:#f0b429">Game Day Reminder:</strong> Speed, instinct, and knowing your groups wins Flip Side. Predict the PEOPLE — not just the right answer. New questions every rep. Run it daily!</div><button class="btn" data-a="reset">Play Again &mdash; New Questions &#x1F504;</button></div>`;}
+
+function render(){
+  let c='';
+  if(S.ph==='intro')c=rIntro();
+  else if(S.PQ&&S.PQ[S.ph])c=rQ();
+  else if(S.ph==='r3a'||S.ph==='r3b')c=rSpd();
+  else if(S.ph==='bonus')c=rBonus();
+  else if(S.ph==='end')c=rEnd();
+  document.getElementById('app').innerHTML=`<div class="wrap"><div class="logo">FLIP SIDE</div><div class="tag">Official 7-Day Game Day Practice &middot; Powered by GenCore &middot; v2</div>${c}</div>`;
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,i=parseInt(el.dataset.i);
+  if(a==='start'){S.ph='r1_t1';render();}
+  else if(a==='ans'){
+    if(S.res)return;S.sel=i;S.res=true;
+    if(S.PQ[S.ph][S.qi].a===i)addSc(team(),S.ph.startsWith('r1')?250:500);render();
+  }
+  else if(a==='next'){
+    const qs=S.PQ[S.ph];
+    if(S.qi+1<qs.length){S.qi++;S.sel=null;S.res=false;render();}
+    else advance();
+  }
+  else if(a==='go'){
+    S.tm=30;S.r3on=true;S.r3d=false;S.r3i=0;S.r3p=100;S.r3e=0;render();
+    S.iv=setInterval(()=>{S.tm--;if(S.tm<=0){clearInterval(S.iv);S.iv=null;S.r3d=true;}render();},1000);
+  }
+  else if(a==='spd'){
+    const q=S.spd[S.r3i];
+    if(q.a===i){addSc(team(),S.r3p);S.r3e+=S.r3p;S.r3p+=100;}
+    if(S.r3i+1<S.spd.length)S.r3i++;
+    else{if(S.iv){clearInterval(S.iv);S.iv=null;}S.r3d=true;}
+    render();
+  }
+  else if(a==='r3nx'){if(S.ph==='r3a')advance('r3a');else{S.ph='bonus';render();}}
+  else if(a==='bon'){
+    if(S.bp.includes(i)||S.bd)return;S.bp.push(i);
+    if(S.bon.t.includes(i)){S.bh.push(i);if(S.bh.length===5){S.bd=true;S.bw=true;}}
+    else{S.bm++;if(S.bm>=3){S.bd=true;S.bw=false;}}
+    render();
+  }
+  else if(a==='end'){S.ph='end';render();}
+  else if(a==='reset'){
+    if(S.iv){clearInterval(S.iv);S.iv=null;}
+    Object.assign(S,{ph:'intro',t1:S.t1,t2:S.t2,qi:0,sc:{t1:0,t2:0},sel:null,res:false,tm:30,iv:null,r3on:false,r3i:0,r3p:100,r3d:false,r3e:0,bp:[],bh:[],bm:0,bd:false,bw:false});
+    initGame();render();
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.dataset.b==='t1')S.t1=e.target.value;
+  if(e.target.dataset.b==='t2')S.t2=e.target.value;
+});
+initGame();render();
+</script>
